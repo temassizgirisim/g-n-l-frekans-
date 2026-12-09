@@ -1,465 +1,1037 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#5D0703">
-  <meta name="description" content="Antez Medya; sosyal medya yönetimi, profesyonel Reels çekimi, ürün ve mekan fotoğrafçılığı hizmetleri sunar.">
-  <title>Antez Medya | Sosyal Medya & Prodüksiyon</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gönül Frekansı | Zikir, Beyin Dalgaları ve İçsel Huzurun Bilimi</title>
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <style>
+    /* Renk Paleti ve Temel Değişkenler */
     :root {
-      --wine:#5D0703; --wine-dark:#390401; --orange:#FC703C;
-      --peach:#FFA175; --cream:#F7F3E9; --white:#fff;
-      --muted:#78615c; --line:rgba(93,7,3,.13);
-      --shadow:0 18px 55px rgba(62,12,7,.10);
-      --serif:"Playfair Display",Georgia,serif;
-      --sans:"DM Sans",Arial,sans-serif;
-    }
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth;scroll-padding-top:86px}
-    body{margin:0;background:var(--cream);color:var(--wine);font-family:var(--sans);line-height:1.6}
-    body.modal-open{overflow:hidden}
-    a{color:inherit;text-decoration:none}
-    button,input,textarea{font:inherit}
-    button{cursor:pointer}
-    .container{width:min(1120px,calc(100% - 40px));margin-inline:auto}
-    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--orange);font-size:.73rem;font-weight:800;letter-spacing:.17em;text-transform:uppercase}
-    .eyebrow:before{content:"";width:24px;height:2px;background:currentColor}
-    .section-head{text-align:center;max-width:680px;margin:0 auto 48px}
-    .section-head h2{font:700 clamp(2rem,4vw,3.2rem)/1.13 var(--serif);margin:12px 0}
-    .section-head p{color:var(--muted);margin:0}
-    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 23px;border:1px solid transparent;border-radius:999px;font-weight:800;font-size:.9rem;transition:.25s ease}
-    .btn-primary{background:var(--wine);color:white;box-shadow:0 10px 24px rgba(93,7,3,.16)}
-    .btn-primary:hover{background:var(--orange);transform:translateY(-2px)}
-    .btn-light{background:white;color:var(--wine);border-color:var(--line)}
-    .btn-light:hover{border-color:var(--orange);transform:translateY(-2px)}
-    .btn-orange{background:var(--orange);color:white}
-    .btn-orange:hover{background:var(--peach);color:var(--wine)}
-    .site-header{height:78px;position:sticky;top:0;z-index:50;background:rgba(247,243,233,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-    .nav-wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}
-    .brand{display:flex;align-items:center;gap:11px;flex-shrink:0}
-    .brand-mark{width:43px;height:43px;border-radius:14px;background:var(--wine);display:grid;place-items:center;position:relative;overflow:hidden}
-    .brand-mark:before,.brand-mark:after{content:"";position:absolute;border:2px solid var(--peach);border-radius:50%;width:22px;height:22px}
-    .brand-mark:after{width:10px;height:10px;background:var(--orange);border:0}
-    .brand-name{font:700 1.35rem/1 var(--serif)}
-    .brand-sub{font-size:.58rem;font-weight:800;letter-spacing:.16em;color:var(--orange);text-transform:uppercase;margin-top:5px}
-    .nav-links{display:flex;align-items:center;gap:27px;font-size:.86rem;font-weight:700}
-    .nav-links a{transition:color .2s}
-    .nav-links a:hover{color:var(--orange)}
-    .nav-actions{display:flex;align-items:center;gap:12px}
-    .nav-actions .btn{padding:11px 18px;font-size:.82rem}
-    .menu-toggle{display:none;background:none;border:0;color:var(--wine);font-size:1.6rem;padding:6px}
-    .hero{padding:62px 0 82px;position:relative;overflow:hidden;background:radial-gradient(circle at 8% 10%,rgba(255,161,117,.25),transparent 28%),linear-gradient(145deg,#fbf7ef,#f5e8dc)}
-    .hero-grid{display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:55px}
-    .hero-copy h1{font:700 clamp(2.8rem,5.3vw,5rem)/1.04 var(--serif);letter-spacing:-.04em;margin:20px 0}
-    .hero-copy h1 em{color:var(--orange);font-weight:600}
-    .hero-copy>p{font-size:1.04rem;max-width:550px;color:#755b55;margin:0 0 28px}
-    .hero-buttons{display:flex;flex-wrap:wrap;gap:12px}
-    .hero-note{display:flex;align-items:center;gap:12px;margin-top:30px;color:var(--muted);font-size:.78rem}
-    .avatar-stack{display:flex;padding-left:7px}
-    .avatar-stack span{width:29px;height:29px;margin-left:-7px;border:2px solid var(--cream);border-radius:50%;background:linear-gradient(135deg,var(--orange),var(--wine))}
-    .hero-visual{position:relative;min-height:490px}
-    .hero-tag{position:absolute;left:0;bottom:0;background:white;border-radius:18px;padding:17px 20px;box-shadow:var(--shadow);display:flex;align-items:center;gap:13px}
-    .hero-tag strong{display:block;font:700 1.25rem var(--serif)}
-    .hero-tag small{color:var(--muted);font-size:.72rem}
-    .hero-tag-icon{width:42px;height:42px;border-radius:13px;background:#fff0e8;display:grid;place-items:center;font-size:1.3rem}
-    .floating-sticker{position:absolute;right:0;top:45px;background:var(--wine);color:white;padding:15px 18px;border-radius:16px;transform:rotate(5deg);box-shadow:var(--shadow);font-size:.75rem;font-weight:800}
-    .floating-sticker b{display:block;color:var(--peach);font:700 1.3rem var(--serif)}
-    .trust-strip{background:white;border-block:1px solid var(--line);padding:19px 0}
-    .trust-inner{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
-    .trust-inner span{font-size:.78rem;font-weight:800;color:#876d66;letter-spacing:.04em}
-    .trust-inner strong{font:700 1.12rem var(--serif);color:var(--wine)}
-    .services{padding:94px 0}
-    .service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-    .service-card{background:white;border:1px solid var(--line);border-radius:22px;overflow:hidden;transition:.3s;box-shadow:0 5px 20px rgba(62,12,7,.03)}
-    .service-card:hover{transform:translateY(-7px);box-shadow:var(--shadow)}
-
-    .service-card:hover
-    .service-content{padding:25px}
-    .service-number{font-size:.72rem;color:var(--orange);font-weight:800;letter-spacing:.14em}
-    .service-content h3{font:700 1.45rem/1.2 var(--serif);margin:9px 0}
-    .service-content p{font-size:.88rem;color:var(--muted);margin:0 0 17px}
-    .service-link{font-size:.78rem;font-weight:800;color:var(--orange)}
-    .showcase{padding:82px 0;background:#f0e6dc}
-    .showcase-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
-    .showcase-copy h2{font:700 clamp(2.1rem,4vw,3.3rem)/1.1 var(--serif);margin:15px 0}
-    .showcase-copy p{color:var(--muted)}
-    .check-list{list-style:none;padding:0;margin:25px 0;display:grid;gap:12px}
-    .check-list li{display:flex;align-items:flex-start;gap:11px;font-size:.9rem;font-weight:600}
-    .check-list li:before{content:"✓";flex:0 0 23px;height:23px;border-radius:50%;display:grid;place-items:center;background:#ffe2d3;color:var(--wine);font-weight:900}
-    .showcase-photos{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:center}
-
-    .process{padding:90px 0;background:var(--wine);color:white}
-    .process .section-head p{color:rgba(255,255,255,.7)}
-    .process .eyebrow{color:var(--peach)}
-    .process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
-    .process-card{padding:25px 21px;border:1px solid rgba(255,161,117,.24);border-radius:18px;background:rgba(255,255,255,.045)}
-    .process-card .step{font:700 2rem var(--serif);color:var(--orange)}
-    .process-card h3{font:700 1.25rem var(--serif);margin:10px 0 6px}
-    .process-card p{font-size:.82rem;color:rgba(255,255,255,.72);margin:0}
-    .pricing{padding:96px 0}
-    .pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
-    .price-card{background:white;border:1px solid var(--line);border-radius:23px;padding:29px;display:flex;flex-direction:column;box-shadow:0 8px 30px rgba(62,12,7,.04);position:relative}
-    .price-card.featured{background:var(--wine);color:white;border:2px solid var(--orange);transform:translateY(-9px);box-shadow:0 20px 50px rgba(93,7,3,.18)}
-    .popular{position:absolute;right:20px;top:-13px;background:var(--orange);color:white;border-radius:99px;padding:6px 12px;font-size:.64rem;font-weight:900;letter-spacing:.05em}
-    .plan-label{font-size:.72rem;color:var(--orange);font-weight:900;letter-spacing:.13em;text-transform:uppercase}
-    .featured .plan-label{color:var(--peach)}
-    .price-card h3{font:700 1.55rem var(--serif);margin:8px 0 15px}
-    .price{font:700 clamp(2rem,3vw,2.65rem) var(--serif);padding-bottom:18px;border-bottom:1px solid var(--line);white-space:nowrap}
-    .featured .price{border-color:rgba(255,255,255,.2);color:var(--peach)}
-    .price small{font:500 .78rem var(--sans);color:var(--muted)}
-    .featured .price small{color:rgba(255,255,255,.7)}
-    .features{list-style:none;padding:0;margin:22px 0 27px;display:grid;gap:12px;flex:1}
-    .features li{font-size:.83rem;color:#715b55}
-    .features li:before{content:"✓";color:var(--orange);font-weight:900;margin-right:9px}
-    .featured .features li{color:rgba(255,255,255,.88)}
-    .price-card .btn{width:100%;border-radius:12px}
-    .featured .btn{background:var(--orange);color:white}
-    .one-off{padding:85px 0;background:#f0e6dc}
-    .oneoff-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-    .oneoff-card{background:white;padding:25px;border:1px solid var(--line);border-radius:20px;display:flex;flex-direction:column;justify-content:space-between;min-height:245px}
-    .oneoff-card h3{font:700 1.35rem var(--serif);margin:0 0 10px}
-    .oneoff-card p{font-size:.84rem;color:var(--muted);margin:0 0 22px}
-    .oneoff-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:15px;border-top:1px solid var(--line)}
-    .oneoff-bottom strong{font:700 1.55rem var(--serif);white-space:nowrap}
-    .oneoff-bottom .btn{padding:10px 13px;font-size:.75rem;border-radius:10px}
-    .cta{padding:80px 0;background:var(--wine-dark);color:white;text-align:center;position:relative;overflow:hidden}
-    .cta:before,.cta:after{content:"";position:absolute;width:330px;height:330px;border:1px solid rgba(255,161,117,.15);border-radius:50%;top:-190px;left:-90px}
-    .cta:after{top:auto;left:auto;right:-100px;bottom:-240px;width:430px;height:430px}
-    .cta h2{font:700 clamp(2.1rem,4vw,3.5rem)/1.1 var(--serif);margin:0 0 15px}
-    .cta p{color:rgba(255,255,255,.72);max-width:580px;margin:0 auto 27px}
-    footer{background:#260301;color:rgba(255,255,255,.72);padding:25px 0;font-size:.75rem}
-    .footer-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
-    .footer-inner strong{font:700 1.1rem var(--serif);color:white}
-    .whatsapp-float{position:fixed;right:22px;bottom:22px;z-index:35;width:56px;height:56px;border-radius:50%;background:#20b968;color:white;display:grid;place-items:center;font-size:1.55rem;box-shadow:0 10px 30px rgba(0,0,0,.2);transition:.2s}
-    .whatsapp-float:hover{transform:translateY(-4px) scale(1.04)}
-    .modal{position:fixed;inset:0;z-index:100;background:rgba(35,4,2,.72);backdrop-filter:blur(7px);display:none;align-items:center;justify-content:center;padding:18px}
-    .modal.is-open{display:flex}
-    .modal-panel{width:min(100%,490px);max-height:92vh;overflow:auto;background:var(--cream);color:var(--wine);padding:30px;border-radius:25px;box-shadow:0 25px 90px rgba(0,0,0,.3);position:relative;animation:pop .2s ease}
-    @keyframes pop{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
-    .modal-close{position:absolute;right:17px;top:14px;border:0;background:transparent;color:var(--wine);font-size:1.5rem}
-    .modal-panel h2{font:700 1.8rem var(--serif);margin:6px 0 2px}
-    .modal-price{color:var(--orange);font-size:.88rem;font-weight:800;margin-bottom:20px}
-    .form-fields{display:grid;gap:12px}
-    .form-fields input,.form-fields textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:13px 14px;background:white;color:var(--wine);outline:none}
-    .form-fields input:focus,.form-fields textarea:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(252,112,60,.12)}
-    .form-fields textarea{resize:vertical;min-height:90px}
-    .form-fields .btn{width:100%;border-radius:12px}
-    .form-hint{font-size:.72rem;color:var(--muted);margin:0}
-    @media(max-width:900px){
-      .nav-links{gap:15px}.hero-grid{gap:25px}.hero-visual{min-height:420px}
-      .process-grid{grid-template-columns:repeat(2,1fr)}
-      .pricing-grid{gap:13px}.price-card{padding:23px 19px}
-      .price{font-size:2rem}
-    }
-    @media(max-width:720px){
-      .container{width:min(100% - 30px,560px)}
-      .site-header{height:70px}.menu-toggle{display:block}
-      .nav-actions>.btn{display:none}
-      .nav-links{display:none;position:absolute;top:69px;left:0;right:0;background:var(--cream);padding:18px 22px 24px;border-bottom:1px solid var(--line);box-shadow:0 15px 25px rgba(0,0,0,.08);flex-direction:column;align-items:stretch;gap:0}
-      .nav-links.open{display:flex}
-      .nav-links a{padding:12px 4px;border-bottom:1px solid var(--line)}
-      .hero{padding:48px 0 55px}
-      .hero-grid{grid-template-columns:1fr;gap:35px}
-      .hero-copy{text-align:center}.hero-copy .eyebrow{justify-content:center}
-      .hero-copy>p{margin-inline:auto}.hero-buttons{justify-content:center}
-      .hero-note{justify-content:center}
-      .hero-visual{min-height:380px;max-width:480px;width:100%;margin:auto}
-      .floating-sticker{right:0;top:30px}
-      .trust-inner{justify-content:center;text-align:center;gap:10px 24px}
-      .services,.pricing{padding:70px 0}
-      .service-grid,.pricing-grid,.oneoff-grid{grid-template-columns:1fr}
-      .showcase{padding:65px 0}.showcase-grid{grid-template-columns:1fr;gap:28px}
-      .showcase-photos{max-width:500px;margin:auto}
-      .process{padding:70px 0}
-      .price-card.featured{transform:none;margin-top:8px}
-      .one-off{padding:65px 0}
-      .oneoff-card{min-height:220px}
-      .section-head{margin-bottom:32px}
-      .footer-inner{justify-content:center;text-align:center}
-    }
-    @media(max-width:420px){
-      .hero-copy h1{font-size:2.55rem}
-      .hero-visual{min-height:330px}
-      .hero-tag{padding:12px 14px}
-      .hero-tag strong{font-size:1.05rem}
-      .hero-tag small{font-size:.65rem}
-      .process-grid{grid-template-columns:1fr}
-      .modal-panel{padding:25px 20px}
+      --bg-dark: #181412;
+      --bg-surface: #231D1A;
+      --bg-card: #2B231F;
+      --border-subtle: rgba(216, 164, 127, 0.22);
+      --terracotta: #C26D4E;
+      --amber: #D8A47F;
+      --sage: #84A98C;
+      --text-main: #F5EFEA;
+      --text-muted: #BFAEA4;
     }
 
-    /* Görselsiz, tamamen CSS ile oluşturulan alanlar */
-    .hero-visual-text{min-height:490px;display:grid;place-items:center;overflow:hidden;border-radius:190px 190px 28px 28px;background:linear-gradient(145deg,#6b1009 0%,#3a0502 58%,#fc703c 140%);box-shadow:var(--shadow);position:relative}
-    .hero-visual-text:before{content:"";position:absolute;width:390px;height:390px;border:1px solid rgba(255,225,205,.25);border-radius:50%}
-    .hero-visual-text:after{content:"";position:absolute;width:270px;height:270px;border:1px solid rgba(255,225,205,.22);border-radius:50%}
-    .hero-orbit{position:absolute;border:1px solid rgba(255,225,205,.18);border-radius:50%;width:520px;height:520px}
-    .orbit-two{width:620px;height:620px}
-    .hero-visual-content{position:relative;z-index:2;color:white;text-align:center;padding:25px}
-    .hero-visual-content span,.showcase-tile span{display:block;font-size:.65rem;font-weight:800;letter-spacing:.2em;color:var(--peach)}
-    .hero-visual-content strong{display:block;font:700 clamp(3.3rem,6vw,5.5rem)/.98 var(--serif);margin:25px 0}
-    .hero-visual-content strong em{color:var(--peach)}
-    .hero-visual-content small{font-size:.66rem;letter-spacing:.16em;color:rgba(255,255,255,.78)}
-    .showcase-type{min-height:380px;display:grid;grid-template-columns:1.1fr .9fr;grid-template-rows:1fr 1fr;gap:13px}
-    .showcase-tile{border-radius:20px;padding:25px;background:linear-gradient(145deg,#5d0703,#2c0301);color:white;display:flex;flex-direction:column;justify-content:space-between;box-shadow:var(--shadow)}
-    .showcase-tile strong{font:700 2rem/1.05 var(--serif)}
-    .showcase-tile small{font-size:.75rem;color:rgba(255,255,255,.7)}
-    .tile-large{grid-row:span 2;min-height:340px;background:linear-gradient(145deg,#8d210f,#3b0502)}
-    .tile-large strong{font-size:3rem}
-    .tile-accent{background:linear-gradient(145deg,#fc703c,#a52a13)}
-    @media(max-width:720px){
-      .hero-visual-text{min-height:360px;max-width:480px;width:100%;margin:auto;border-radius:150px 150px 24px 24px}
-      .showcase-type{min-height:310px}
-      .tile-large{min-height:290px}
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
-    @media(max-width:420px){.hero-visual-text{min-height:320px}.showcase-tile{padding:18px}.tile-large strong{font-size:2.4rem}}
 
-    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.65;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(110, 133, 148, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 85% 25%, rgba(194, 109, 78, 0.16) 0%, transparent 50%),
+        radial-gradient(circle at 50% 90%, rgba(216, 164, 127, 0.08) 0%, transparent 55%);
+    }
+
+    h1, h2, h3 {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* Üst Sabit Gezinme Çubuğu */
+    header {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border-subtle);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(24, 20, 18, 0.94);
+      backdrop-filter: blur(10px);
+    }
+
+    .nav-wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 700;
+      color: var(--amber);
+      font-size: 0.95rem;
+      letter-spacing: 0.5px;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--terracotta);
+      box-shadow: 0 0 12px var(--terracotta);
+      animation: pulseDot 2s infinite ease-in-out;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--amber);
+    }
+
+    /* Hero Bölümü */
+    .hero {
+      padding: 44px 0 32px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(194, 109, 78, 0.15);
+      border: 1px solid rgba(194, 109, 78, 0.35);
+      color: var(--amber);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      line-height: 1.18;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 span {
+      color: var(--amber);
+      font-style: italic;
+    }
+
+    .hero-desc {
+      max-width: 680px;
+      margin: 0 auto 24px;
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    .verse-box {
+      max-width: 660px;
+      margin: 0 auto 20px;
+      padding: 22px 24px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-left: 4px solid var(--terracotta);
+      border-radius: 16px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.32);
+    }
+
+    .verse-quote {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.2rem, 3vw, 1.55rem);
+      margin-bottom: 6px;
+    }
+
+    .verse-ref {
+      font-size: 0.82rem;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--amber);
+      font-weight: 600;
+    }
+
+    /* Canlı Dalga Simülatörü */
+    .simulator-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 22px;
+      margin: 20px 0 42px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .sim-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .sim-title h2 {
+      font-size: 1.45rem;
+    }
+
+    .sim-title p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .mode-buttons {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-main);
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    .btn:hover {
+      border-color: var(--amber);
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn.active-beta {
+      background: linear-gradient(135deg, #8F3E29, #C26D4E);
+      border-color: #E07A5F;
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(194, 109, 78, 0.4);
+    }
+
+    .btn.active-alfa {
+      background: linear-gradient(135deg, #3D5A6C, #52796F);
+      border-color: #84A98C;
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(82, 121, 111, 0.4);
+    }
+
+    /* Kesintisiz Çift SVG Dalga Sahnesi */
+    .wave-stage {
+      position: relative;
+      width: 100%;
+      height: 190px;
+      background: #130F0D;
+      border-radius: 16px;
+      border: 1px solid rgba(216, 164, 127, 0.15);
+      overflow: hidden;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+    }
+
+    .wave-grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(216, 164, 127, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(216, 164, 127, 0.06) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+
+    .wave-tag {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 5;
+      background: rgba(24, 20, 18, 0.9);
+      border: 1px solid var(--border-subtle);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #E07A5F;
+      transition: color 0.3s ease;
+    }
+
+    .wave-layer {
+      position: absolute;
+      left: 0;
+      width: 200%;
+      height: 140px;
+      display: flex;
+      transition: opacity 0.4s ease;
+    }
+
+    .wave-layer svg {
+      width: 50%;
+      height: 100%;
+      flex-shrink: 0;
+    }
+
+    .beta-layer {
+      opacity: 1;
+      animation: flowWave 2s linear infinite;
+    }
+
+    .alfa-layer {
+      opacity: 0;
+      animation: flowWave 6s linear infinite;
+    }
+
+    .wave-stage.alfa-mode .beta-layer {
+      opacity: 0;
+    }
+
+    .wave-stage.alfa-mode .alfa-layer {
+      opacity: 1;
+    }
+
+    @keyframes flowWave {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Metrik Kutuları */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .metric-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .metric-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .metric-value {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--amber);
+      margin-bottom: 4px;
+    }
+
+    .metric-note {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
+
+    /* Bilimsel & Manevi Kartlar */
+    .section-heading {
+      text-align: center;
+      margin-bottom: 26px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+      margin-bottom: 8px;
+    }
+
+    .section-heading p {
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto;
+      font-size: 0.94rem;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+      margin-bottom: 44px;
+    }
+
+    .info-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .info-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--terracotta);
+    }
+
+    .card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(194, 109, 78, 0.16);
+      border: 1px solid rgba(194, 109, 78, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      margin-bottom: 14px;
+    }
+
+    .info-card h3 {
+      font-size: 1.25rem;
+      color: var(--amber);
+      margin-bottom: 10px;
+    }
+
+    .info-card p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 16px;
+    }
+
+    .detail-panel {
+      display: none;
+      margin-top: 12px;
+      padding: 13px;
+      border-radius: 12px;
+      background: rgba(24, 20, 18, 0.85);
+      border-left: 3px solid var(--amber);
+      font-size: 0.86rem;
+      color: var(--text-main);
+      animation: fadeSlide 0.25s ease;
+    }
+
+    .detail-panel.open {
+      display: block;
+    }
+
+    /* Lise Hikayesi Bölümü */
+    .story-section {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 28px;
+      margin-bottom: 44px;
+    }
+
+    .story-section h2 {
+      font-size: 1.6rem;
+      color: var(--amber);
+      margin-bottom: 14px;
+    }
+
+    .story-section p {
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      font-size: 0.95rem;
+    }
+
+    .highlight-banner {
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: 14px;
+      background: rgba(194, 109, 78, 0.15);
+      border: 1px solid rgba(194, 109, 78, 0.4);
+      text-align: center;
+      font-weight: 700;
+      color: var(--text-main);
+      font-size: 0.98rem;
+    }
+
+    /* 1 Dakikalık Sükûnet & Tefekkür Pratiği */
+    .practice-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+      margin-bottom: 48px;
+    }
+
+    .tool-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .tool-box h3 {
+      font-size: 1.35rem;
+      color: var(--amber);
+      margin-bottom: 6px;
+    }
+
+    .tool-box > p {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      margin-bottom: 20px;
+    }
+
+    .breath-circle-wrap {
+      width: 165px;
+      height: 165px;
+      margin: 0 auto 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .breath-orb {
+      width: 118px;
+      height: 118px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(216, 164, 127, 0.45), rgba(194, 109, 78, 0.22));
+      border: 2px solid var(--amber);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.9s ease-in-out, box-shadow 0.9s ease-in-out, border-color 0.6s ease;
+    }
+
+    .breath-orb.inhale {
+      transform: scale(1.28);
+      box-shadow: 0 0 36px rgba(216, 164, 127, 0.55);
+    }
+
+    .breath-orb.hold {
+      transform: scale(1.28);
+      box-shadow: 0 0 32px rgba(194, 109, 78, 0.45);
+    }
+
+    .breath-orb.exhale {
+      transform: scale(0.95);
+      box-shadow: 0 0 18px rgba(132, 169, 140, 0.4);
+      border-color: var(--sage);
+    }
+
+    #timerDisplay {
+      font-size: 1.6rem;
+      font-weight: 700;
+    }
+
+    #breathPhase {
+      font-size: 0.76rem;
+      color: var(--amber);
+      font-weight: 600;
+      padding: 0 6px;
+    }
+
+    .tool-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--terracotta);
+      border-color: var(--terracotta);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: #A9593C;
+    }
+
+    .dhikr-phrase {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 13px;
+      margin-bottom: 16px;
+    }
+
+    .dhikr-phrase strong {
+      display: block;
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    .dhikr-phrase span {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .counter-circle {
+      width: 124px;
+      height: 124px;
+      border-radius: 50%;
+      margin: 0 auto 16px;
+      border: 2px solid var(--amber);
+      background: radial-gradient(circle at top, #352B26, #1C1715);
+      color: var(--text-main);
+      font-size: 2rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+      transition: transform 0.15s ease;
+    }
+
+    .counter-circle:active {
+      transform: scale(0.92);
+    }
+
+    .counter-circle small {
+      font-size: 0.7rem;
+      color: var(--amber);
+      letter-spacing: 0.6px;
+    }
+
+    /* Kaynakça Alt Bilgisi */
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 26px 0 40px;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+    }
+
+    .sources-list {
+      list-style: none;
+      margin-top: 8px;
+      display: grid;
+      gap: 5px;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.25); }
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
   </style>
 </head>
 <body>
-  <header class="site-header">
+
+  <!-- Üst Gezinme Çubuğu -->
+  <header>
     <div class="container nav-wrap">
-      <a class="brand" href="#" aria-label="Antez Medya ana sayfa">
-        <span class="brand-mark" aria-hidden="true"></span>
-        <span><span class="brand-name">Antez Medya</span><span class="brand-sub">Yönetim & Prodüksiyon</span></span>
-      </a>
-      <nav class="nav-links" id="navLinks" aria-label="Ana menü">
-        <a href="#hizmetler">Hizmetler</a><a href="#surec">Süreç</a><a href="#paketler">Paketler</a><a href="#cekim">Tek Seferlik Çekim</a>
-      </nav>
-      <div class="nav-actions">
-        <button class="btn btn-primary" type="button" data-title="Genel Bilgi & Teklif Talebi" data-price="Özel Teklif">Teklif Al <span aria-hidden="true">↗</span></button>
-        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="navLinks">☰</button>
+      <div class="brand">
+        <span class="brand-dot"></span>
+        GÖNÜL FREKANSI
       </div>
+      <nav class="nav-links" aria-label="Sayfa bölümleri">
+        <a href="#simulator">Dalga Simülatörü</a>
+        <a href="#bulgular">Bilimsel Veriler</a>
+        <a href="#hikaye">Lise &amp; İtminan</a>
+        <a href="#pratik">1 Dk Mola</a>
+      </nav>
     </div>
   </header>
 
-  <main>
+  <main class="container">
+    <!-- Hero ve Ayet Kutusu -->
     <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <span class="eyebrow">Sosyal medya & saha prodüksiyonu</span>
-          <h1>Markanızın hikâyesini <em>güçlü içeriklerle</em> anlatın.</h1>
-          <p>Stratejik sosyal medya yönetimi, profesyonel Reels çekimleri ve etkileyici ürün fotoğraflarıyla markanızı dijitalde bir adım öne taşıyoruz.</p>
-          <div class="hero-buttons">
-            <a class="btn btn-primary" href="#paketler">Paketleri İncele <span aria-hidden="true">→</span></a>
-            <button class="btn btn-light" type="button" data-title="Ücretsiz Marka & Hesap Analizi" data-price="Ücretsiz Analiz">Ücretsiz Analiz Al</button>
+      <div class="badge">Zikir • Beyin Dalgaları • İçsel Huzurun Bilimi</div>
+      <h1>Kalbin Sükûneti ve <span>Zihnin Frekansı</span></h1>
+      <p class="hero-desc">
+        Sınav temposu, ekran kalabalığı ve bitmeyen bildirimler arasında zihnin dağıldığında;
+        insanı biyolojik ve ruhsal olarak kendi doğal dengesine döndüren hakikatle tanış.
+      </p>
+      <div class="verse-box">
+        <p class="verse-quote">“Bilesiniz ki, kalpler ancak Allah’ı anmakla huzur bulur.”</p>
+        <div class="verse-ref">Ra’d Suresi • 28. Ayet</div>
+      </div>
+    </section>
+
+    <!-- Canlı Dalga Simülatörü -->
+    <section id="simulator" class="simulator-card">
+      <div class="sim-header">
+        <div class="sim-title">
+          <h2>Canlı Beyin Dalgası &amp; Stres Simülatörü</h2>
+          <p>İki durum arasındaki farkı görmek için modlar arasında geçiş yap:</p>
+        </div>
+        <div class="mode-buttons">
+          <button id="btnBeta" type="button" class="btn active-beta">
+            ⚡ Sınav &amp; Bildirim Kaosu (Beta)
+          </button>
+          <button id="btnAlfa" type="button" class="btn">
+            🕊️ Zikir &amp; İtminan Hali (Alfa 8–12 Hz)
+          </button>
+        </div>
+      </div>
+
+      <div id="waveStage" class="wave-stage">
+        <div class="wave-grid-bg"></div>
+        <div id="waveTag" class="wave-tag">Aktif Frekans: 22 Hz (Yüksek Beta / Stres)</div>
+
+        <!-- Hızlı ve Düzensiz Beta Dalga Katmanı -->
+        <div class="wave-layer beta-layer">
+          <svg viewBox="0 0 400 140" preserveAspectRatio="none">
+            <path stroke="#C26D4E" stroke-width="3.5" fill="none"
+              d="M0,70 Q12.5,12 25,70 T50,70 T75,70 T100,70 T125,70 T150,70 T175,70 T200,70 T225,70 T250,70 T275,70 T300,70 T325,70 T350,70 T375,70 T400,70" />
+          </svg>
+          <svg viewBox="0 0 400 140" preserveAspectRatio="none">
+            <path stroke="#C26D4E" stroke-width="3.5" fill="none"
+              d="M0,70 Q12.5,12 25,70 T50,70 T75,70 T100,70 T125,70 T150,70 T175,70 T200,70 T225,70 T250,70 T275,70 T300,70 T325,70 T350,70 T375,70 T400,70" />
+          </svg>
+        </div>
+
+        <!-- Sakin ve Dengeli Alfa Dalga Katmanı -->
+        <div class="wave-layer alfa-layer">
+          <svg viewBox="0 0 400 140" preserveAspectRatio="none">
+            <path stroke="#84A98C" stroke-width="3.5" fill="none"
+              d="M0,70 Q50,20 100,70 T200,70 T300,70 T400,70" />
+          </svg>
+          <svg viewBox="0 0 400 140" preserveAspectRatio="none">
+            <path stroke="#84A98C" stroke-width="3.5" fill="none"
+              d="M0,70 Q50,20 100,70 T200,70 T300,70 T400,70" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Göstergeler -->
+      <div class="metrics-grid">
+        <div class="metric-box">
+          <div class="metric-label">Baskın Beyin Dalgası</div>
+          <div id="metricWave" class="metric-value">Beta (14–30 Hz)</div>
+          <div id="metricWaveNote" class="metric-note">Hızlı, dağınık ve aşırı uyarılmış zihin</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">Otonom Sinir Sistemi</div>
+          <div id="metricNervous" class="metric-value">Sempatik (Alarm)</div>
+          <div id="metricNervousNote" class="metric-note">Tetikte bekleme ve zihinsel yorgunluk</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">Kortizol (Stres Hormonu)</div>
+          <div id="metricCortisol" class="metric-value">Yüksek Eğilim</div>
+          <div id="metricCortisolNote" class="metric-note">Kaygı ve gerginlik tepkisi artar</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 Bilimsel & Manevi Kart -->
+    <section id="bulgular">
+      <div class="section-heading">
+        <h2>Bilim ve Maneviyatın Kesiştiği 3 Kanıt</h2>
+        <p>Afişteki temel başlıkların bilimsel arka planını ve insan bedenindeki karşılığını incele.</p>
+      </div>
+
+      <div class="cards-grid">
+        <article class="info-card">
+          <div>
+            <div class="card-icon">🧠</div>
+            <h3>Beyin Dalgaları (Alfa: 8–12 Hz)</h3>
+            <p>
+              EEG ölçümleri, Allah’ı anma ve Kur’an dinleme anında beyinde gevşeme ve derin huzurla ilişkili olan
+              <strong>“Alfa dalgalarının” (8–12 Hz)</strong> belirgin şekilde yükseldiğini kanıtlıyor.
+            </p>
           </div>
-          <div class="hero-note"><span class="avatar-stack" aria-hidden="true"><span></span><span></span><span></span></span><span>Fikirden çekime, içerikten yönetime tek noktadan.</span></div>
-        </div>
-        <div class="hero-visual hero-visual-text" aria-label="Antez Medya yaratıcı içerik yaklaşımı">
-          <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
-          <div class="hero-visual-content">
-            <span>ANTEZ MEDYA / CREATIVE STUDIO</span>
-            <strong>Fikirden<br><em>etkiye.</em></strong>
-            <small>STRATEJİ · İÇERİK · PRODÜKSİYON</small>
+          <div>
+            <button type="button" class="btn detail-toggle" data-target="detail1">Detaylı İncele ↓</button>
+            <div id="detail1" class="detail-panel">
+              <strong>Neden Önemli?</strong> Ders çalışırken veya sınav öncesinde beynimiz yoğun Beta dalgaları üretir.
+              Alfa ritmi ise zihnin uykuya geçmeden sakinleştiği, berraklaştığı ve odaklanma kalitesinin arttığı özel bir frekans aralığıdır.
+            </div>
           </div>
-          <div class="floating-sticker"><b>01 — 04</b>Fikirden yayına</div>
-          <div class="hero-tag"><span class="hero-tag-icon">✦</span><span><strong>İçeriğin gücü</strong><small>Markanız için yaratıcı çözümler</small></span></div>
-        </div>
+        </article>
+
+        <article class="info-card">
+          <div>
+            <div class="card-icon">🤍</div>
+            <h3>Sükûnet &amp; İtminan Dengesi</h3>
+            <p>
+              Bu manevi yöneliş, otonom sinir sistemini stres modundan çıkarıp bedene biyolojik bir sükûnet ve denge
+              (<strong>itminan</strong>) kazandırır.
+            </p>
+          </div>
+          <div>
+            <button type="button" class="btn detail-toggle" data-target="detail2">Detaylı İncele ↓</button>
+            <div id="detail2" class="detail-panel">
+              <strong>İtminan Nedir?</strong> Kalbin çalkantılardan kurtulup yerine oturması ve tatmin bulması anlamına gelir.
+              Biyolojik düzeyde kalp ritminin düzenlenmesi ve parasempatik sinir sisteminin devreye girmesiyle örtüşür.
+            </div>
+          </div>
+        </article>
+
+        <article class="info-card">
+          <div>
+            <div class="card-icon">🌿</div>
+            <h3>Kortizol ve Stresin Azalması</h3>
+            <p>
+              Kaygıyı tetikleyen stres hormonları (<strong>kortizol</strong>) azalırken, insan biyolojik olarak güvende olduğunu hissediyor.
+            </p>
+          </div>
+          <div>
+            <button type="button" class="btn detail-toggle" data-target="detail3">Detaylı İncele ↓</button>
+            <div id="detail3" class="detail-panel">
+              <strong>Biyolojik Güven Hissi:</strong> Sürekli gelecek kaygısı ve sosyal baskı kortizol seviyesini yukarıda tutar.
+              Zikir ve tefekkür, bedene “tehlike geçti, güvendesin” sinyali göndererek zihinsel yükü hafifletir.
+            </div>
+          </div>
+        </article>
       </div>
     </section>
 
-    <section class="trust-strip" aria-label="Hizmet alanları">
-      <div class="container trust-inner"><span>YARATICI STRATEJİ</span><strong>✦</strong><span>PROFESYONEL ÇEKİM</span><strong>✦</strong><span>DİJİTAL BÜYÜME</span><strong>✦</strong><span>MARKA HİKÂYESİ</span></div>
-    </section>
-
-    <section class="services" id="hizmetler">
-      <div class="container">
-        <div class="section-head"><span class="eyebrow">Neler yapıyoruz?</span><h2>Markanız için doğru<br>içerik, doğru strateji.</h2><p>İhtiyacınıza göre planlanan, görsel kalitesi ve iletişim diliyle fark yaratan hizmetler.</p></div>
-        <div class="service-grid">
-          <article class="service-card">
-            <div class="service-content"><span class="service-number">01 / STRATEJİ</span><h3>Sosyal Medya Yöneticiliği</h3><p>Aylık içerik takvimi, metin yazarlığı, düzenli paylaşım planlaması ve topluluk yönetimiyle hesabınızı aktif ve kurumsal tutuyoruz.</p><a class="service-link" href="#paketler">PAKETLERİ GÖR ↗</a></div>
-          </article>
-          <article class="service-card">
-            <div class="service-content"><span class="service-number">02 / PRODÜKSİYON</span><h3>Profesyonel Video & Reels</h3><p>İşletmenizde kamera, gimbal ve profesyonel ışık desteğiyle dikkat çekici mekan, ürün ve ekip tanıtım videoları çekiyoruz.</p><a class="service-link" href="#cekim">ÇEKİM PAKETLERİ ↗</a></div>
-          </article>
-          <article class="service-card">
-            <div class="service-content"><span class="service-number">03 / FOTOĞRAF</span><h3>Ürün & Katalog Fotoğrafçılığı</h3><p>Restoran menüleri, butik koleksiyonları ve kurumsal vitrinler için yüksek çözünürlüklü çekim ve renk düzenleme hizmeti.</p><a class="service-link" href="#cekim">DETAYLARI GÖR ↗</a></div>
-          </article>
-        </div>
+    <!-- Lise Hikayesi Bölümü -->
+    <section id="hikaye" class="story-section">
+      <h2>Lise Yıllarında Zihni “Fabrika Ayarlarına” Döndürmek</h2>
+      <p>
+        Lise yılları hayatın en hareketli ama zihnen en yorucu dönemlerinden biridir. Bir yanda sınav kaygıları ve gelecek telaşı;
+        diğer yanda sürekli bildirim sesleri, kısa videolar ve bitmek bilmeyen bir “yetişme” hissi... Zihin çoğu zaman aynı anda
+        onlarca sekme açılmış bir bilgisayar gibi ısınır ve yorulur.
+      </p>
+      <p>
+        Tam da bu gürültünün ortasında Ra’d Suresi 28. ayet bize çok net bir çıkış yolu gösterir: İnsan kalbi geçici hazlarla
+        oyalanabilir ama gerçek sükûnete yalnızca asıl kaynağına yöneldiğinde ulaşır. Bilimsel ölçümlerin gösterdiği Alfa dalgası
+        artışı ve kortizol düşüşü, yaratılışımızdaki bu hakikatin bedenimizdeki yansımasıdır.
+      </p>
+      <div class="highlight-banner">
+        ✨ İNSAN BEYNİ VE KALBİ, ANCAK YARATICI’YA BAĞLANDIĞINDA FABRİKA AYARLARINA DÖNER!
       </div>
     </section>
 
-    <section class="showcase">
-      <div class="container showcase-grid">
-        <div class="showcase-copy"><span class="eyebrow">Görünür olun, akılda kalın</span><h2>İyi içerik yalnızca görünmez, <em>iz bırakır.</em></h2><p>Her markanın anlatılmaya değer bir hikâyesi var. Biz bu hikâyeyi hedef kitlenize uygun bir görsel dile dönüştürüyoruz.</p>
-          <ul class="check-list"><li>Markanıza özel içerik ve çekim planı</li><li>Platformlara uygun dikey video kurguları</li><li>Renk, ışık ve görsel dil bütünlüğü</li><li>Paylaşım sonrası performans takibi</li></ul>
-          <a href="#paketler" class="btn btn-primary">Size Uygun Paketi Bulun →</a>
+    <!-- 1 Dakikalık Sükûnet & Tefekkür Pratiği -->
+    <section id="pratik">
+      <div class="section-heading">
+        <h2>Şimdi 1 Dakika Deneyimle</h2>
+        <p>Telefonu bir anlığına sessize al ve kendi iç frekansını dengele.</p>
+      </div>
+
+      <div class="practice-grid">
+        <!-- 60 Saniyelik Nefes & Sükûnet Sayacı -->
+        <div class="tool-box">
+          <h3>60 Saniyelik Sükûnet Molası</h3>
+          <p>Ritimli nefes ve tefekkür ile Alfa dalgalarını destekle.</p>
+
+          <div class="breath-circle-wrap">
+            <div id="breathOrb" class="breath-orb">
+              <div id="timerDisplay">60</div>
+              <div id="breathPhase">Hazır</div>
+            </div>
+          </div>
+
+          <div class="tool-actions">
+            <button id="startBreathBtn" type="button" class="btn btn-primary">▶ Başlat</button>
+            <button id="resetBreathBtn" type="button" class="btn">↺ Sıfırla</button>
+          </div>
         </div>
-        <div class="showcase-photos showcase-type" aria-label="İçerik üretim alanları">
-          <div class="showcase-tile tile-large"><span>01 / CONTENT</span><strong>İçerik<br>Üretimi</strong><small>Fikirleri görünür kılıyoruz.</small></div>
-          <div class="showcase-tile tile-small"><span>02 / BRAND</span><strong>Marka<br>Dili</strong></div>
-          <div class="showcase-tile tile-small tile-accent"><span>03 / DIGITAL</span><strong>Dijital<br>İletişim</strong></div>
+
+        <!-- Tefekkür & Zikir Sayacı -->
+        <div class="tool-box">
+          <h3>Tefekkür &amp; Zikir Sayacı</h3>
+          <p>Daireye dokunarak sakinleşme pratiğini uygula.</p>
+
+          <div class="dhikr-phrase">
+            <strong id="dhikrText">Sübhânallâh • Elhamdülillâh • Allâhu Ekber</strong>
+            <span id="dhikrSub">Her dokunuşta zihnindeki bir gürültüyü geride bırak.</span>
+          </div>
+
+          <button id="dhikrTapBtn" type="button" class="counter-circle">
+            <span id="dhikrCount">0</span>
+            <small>DOKUN</small>
+          </button>
+
+          <div class="tool-actions">
+            <button id="switchPhraseBtn" type="button" class="btn">🔄 İfadeyi Değiştir</button>
+            <button id="resetDhikrBtn" type="button" class="btn">↺ Sıfırla</button>
+          </div>
         </div>
       </div>
-    </section>
-
-    <section class="process" id="surec">
-      <div class="container">
-        <div class="section-head"><span class="eyebrow">Çalışma sistemimiz</span><h2>4 adımda profesyonel akış</h2><p>Planlı, şeffaf ve markanızın hedeflerine odaklanan bir çalışma süreci.</p></div>
-        <div class="process-grid">
-          <article class="process-card"><div class="step">01.</div><h3>Analiz</h3><p>Markanızı, rakiplerinizi ve hedef kitlenizi analiz ederek içerik dilini belirliyoruz.</p></article>
-          <article class="process-card"><div class="step">02.</div><h3>Çekim</h3><p>Belirlenen senaryolara göre işletmenizde çekimleri gerçekleştiriyoruz.</p></article>
-          <article class="process-card"><div class="step">03.</div><h3>Kurgu</h3><p>Kurgu, renk düzenleme, altyazı ve kapak tasarımlarıyla içerikleri hazırlıyoruz.</p></article>
-          <article class="process-card"><div class="step">04.</div><h3>Yönetim</h3><p>Onayınızla paylaşımları yayınlıyor, performans raporlarını sunuyoruz.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="pricing" id="paketler">
-      <div class="container">
-        <div class="section-head"><span class="eyebrow">Aylık ajans paketleri</span><h2>Markanız için doğru<br>çalışma modeli.</h2><p>İhtiyacınıza uygun paketi seçin, birlikte büyümeye başlayalım.</p></div>
-        <div class="pricing-grid">
-          <article class="price-card">
-            <span class="plan-label">Başlangıç</span><h3>Temel Yönetim</h3><div class="price">₺10.570 <small>/ ay</small></div>
-            <ul class="features"><li>Aylık 1 gün işletmede çekim</li><li>4 adet kurgu Reels videosu</li><li>8 adet tasarım post & hikâye</li><li>Profil & biyografi optimizasyonu</li><li>Aylık performans özeti</li></ul>
-            <button class="btn btn-primary" type="button" data-title="Temel Yönetim Paketi" data-price="₺10.570 / ay">Paketi Seç</button>
-          </article>
-          <article class="price-card featured">
-            <span class="popular">EN ÇOK TERCİH EDİLEN</span><span class="plan-label">Profesyonel</span><h3>Büyüme & Prodüksiyon</h3><div class="price">₺17.750 <small>/ ay</small></div>
-            <ul class="features"><li>Aylık 2 gün profesyonel saha çekimi</li><li>8 adet trend & senaryolu Reels</li><li>12 adet post + günlük hikâye planı</li><li>Meta reklam kampanya yönetimi</li><li>Yorum & DM moderasyon desteği</li></ul>
-            <button class="btn" type="button" data-title="Büyüme & Prodüksiyon Paketi" data-price="₺17.750 / ay">Hemen Başla</button>
-          </article>
-          <article class="price-card">
-            <span class="plan-label">Kurumsal VIP</span><h3>Tam Kapsam Ajans</h3><div class="price">₺22.500 <small>/ ay</small></div>
-            <ul class="features"><li>Aylık 4 gün tam prodüksiyon çekim</li><li>16 adet özel kurgu Reels & tanıtım</li><li>20 adet post + aktif hikâye kurgusu</li><li>Profesyonel ürün & mekan fotoğrafları</li><li>İleri düzey Meta reklam & raporlama</li></ul>
-            <button class="btn btn-primary" type="button" data-title="Tam Kapsam Ajans Paketi" data-price="₺22.500 / ay">Paketi Seç</button>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="one-off" id="cekim">
-      <div class="container">
-        <div class="section-head"><span class="eyebrow">Proje bazlı prodüksiyon</span><h2>Tek seferlik çekim paketleri</h2><p>Aylık yönetim yerine belirli bir çekim projesine mi ihtiyacınız var?</p></div>
-        <div class="oneoff-grid">
-          <article class="oneoff-card"><div><h3>Reels Çekim Paketi</h3><p>Yarım gün (3 saat) saha çekimi, dikey formatta 5 adet kurgulanmış, müzik ve altyazı eklenmiş Reels videosu teslimi.</p></div><div class="oneoff-bottom"><strong>₺8.750</strong><button class="btn btn-primary" type="button" data-title="Tek Seferlik Reels Çekim Paketi" data-price="₺8.750">Randevu Al</button></div></article>
-          <article class="oneoff-card"><div><h3>Ürün & Menü Fotoğraf Çekimi</h3><p>İşletmenizde veya stüdyoda özel ışık kurulumuyla 30 kare yüksek çözünürlüklü, renk düzenlemeli ürün/menü fotoğrafı.</p></div><div class="oneoff-bottom"><strong>₺12.750</strong><button class="btn btn-primary" type="button" data-title="Ürün & Menü Fotoğraf Çekimi" data-price="₺12.750">Randevu Al</button></div></article>
-          <article class="oneoff-card"><div><h3>Tam Gün Marka Prodüksiyonu</h3><p>6 saat saha çekimi, 1 yatay marka tanıtım filmi, 6 Reels videosu ve 25 mekan/ekip fotoğrafı teslimi.</p></div><div class="oneoff-bottom"><strong>₺10.750</strong><button class="btn btn-primary" type="button" data-title="Tam Gün Marka Prodüksiyonu" data-price="₺10.750">Randevu Al</button></div></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="cta">
-      <div class="container"><span class="eyebrow">Birlikte üretelim</span><h2>Markanız için çekim planlayalım.</h2><p>Sosyal medya yönetimi veya profesyonel fotoğraf/video çekimi için bize ulaşın. İhtiyacınızı dinleyelim, size uygun bir yol haritası oluşturalım.</p><button class="btn btn-orange" type="button" data-title="WhatsApp Hızlı İletişim" data-price="Bilgi Talebi">WhatsApp'tan İletişime Geç ↗</button></div>
     </section>
   </main>
 
-  <footer><div class="container footer-inner"><strong>Antez Medya</strong><span>© <span id="year">2026</span> Antez Medya · Sosyal Medya Yöneticiliği & Prodüksiyon</span><span>Yaratıcı fikirler, güçlü hikâyeler.</span></div></footer>
-
-  <a class="whatsapp-float" href="https://wa.me/905457169891" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp üzerinden iletişime geç">✆</a>
-
-  <div class="modal" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
-    <div class="modal-panel">
-      <button class="modal-close" id="modalClose" type="button" aria-label="Pencereyi kapat">×</button>
-      <span class="eyebrow">Antez Medya başvuru</span>
-      <h2 id="modalTitle">Paket başvurusu</h2><div class="modal-price" id="modalPrice"></div>
-      <form id="contactForm">
-        <div class="form-fields">
-          <input id="brandName" name="brand" type="text" placeholder="Marka / İşletme Adınız" autocomplete="organization" required>
-          <input id="instagram" name="instagram" type="text" placeholder="Instagram Kullanıcı Adınız (@...)" required>
-          <input id="city" name="city" type="text" placeholder="Bulunduğunuz Şehir / İlçe" autocomplete="address-level2" required>
-          <textarea id="note" name="note" placeholder="Çekim veya yönetim beklentiniz (isteğe bağlı)"></textarea>
-          <p class="form-hint">Gönder butonuna bastığınızda bilgileriniz WhatsApp mesajı olarak açılır.</p>
-          <button class="btn btn-primary" type="submit">WhatsApp ile Gönder ↗</button>
-        </div>
-      </form>
+  <!-- Kaynakça -->
+  <footer>
+    <div class="container">
+      <strong>Kaynakça ve Bilimsel Dayanaklar:</strong>
+      <ul class="sources-list">
+        <li>1. Kur’an-ı Kerim, Ra’d Suresi, 28. Ayet.</li>
+        <li>2. Al-Galal, S. A., &amp; Alshaikhli, I. F. (2017). <em>Analyzing Brainwaves While Listening to Quranic Recitation Based on EEG Signals.</em></li>
+        <li>3. Benson, H. (2000). <em>The Relaxation Response.</em> HarperTorch.</li>
+      </ul>
     </div>
-  </div>
+  </footer>
 
   <script>
-    "use strict";
-    // WhatsApp numarası ülke koduyla, başında + veya 0 olmadan yazılmalıdır.
-    const WHATSAPP_NO = "905457169891";
-    const modal = document.getElementById("contactModal");
-    const modalTitle = document.getElementById("modalTitle");
-    const modalPrice = document.getElementById("modalPrice");
-    const form = document.getElementById("contactForm");
-    const menuToggle = document.getElementById("menuToggle");
-    const navLinks = document.getElementById("navLinks");
-    let selectedTitle = "";
-    let selectedPrice = "";
-    let lastFocusedElement = null;
+    (function () {
+      try {
+        // 1. Beta / Alfa Frekans Modu Geçişi
+        var btnBeta = document.getElementById('btnBeta');
+        var btnAlfa = document.getElementById('btnAlfa');
+        var stage = document.getElementById('waveStage');
+        var waveTag = document.getElementById('waveTag');
 
-    function openModal(title, price) {
-      selectedTitle = title || "Genel Bilgi Talebi";
-      selectedPrice = price || "Bilgi Talebi";
-      modalTitle.textContent = selectedTitle;
-      modalPrice.textContent = selectedPrice;
-      lastFocusedElement = document.activeElement;
-      modal.classList.add("is-open");
-      modal.setAttribute("aria-hidden", "false");
-      document.body.classList.add("modal-open");
-      document.getElementById("brandName").focus();
-    }
+        function switchMode(mode) {
+          if (mode === 'beta') {
+            stage.classList.remove('alfa-mode');
+            btnBeta.classList.add('active-beta');
+            btnAlfa.classList.remove('active-alfa');
+            waveTag.textContent = 'Aktif Frekans: 22 Hz (Yüksek Beta / Stres)';
+            waveTag.style.color = '#E07A5F';
+            document.getElementById('metricWave').textContent = 'Beta (14–30 Hz)';
+            document.getElementById('metricWaveNote').textContent = 'Hızlı, dağınık ve aşırı uyarılmış zihin';
+            document.getElementById('metricNervous').textContent = 'Sempatik (Alarm)';
+            document.getElementById('metricNervousNote').textContent = 'Tetikte bekleme ve zihinsel yorgunluk';
+            document.getElementById('metricCortisol').textContent = 'Yüksek Eğilim';
+            document.getElementById('metricCortisolNote').textContent = 'Kaygı ve gerginlik tepkisi artar';
+          } else {
+            stage.classList.add('alfa-mode');
+            btnAlfa.classList.add('active-alfa');
+            btnBeta.classList.remove('active-beta');
+            waveTag.textContent = 'Aktif Frekans: 10 Hz (Alfa / İtminan Hali)';
+            waveTag.style.color = '#84A98C';
+            document.getElementById('metricWave').textContent = 'Alfa (8–12 Hz)';
+            document.getElementById('metricWaveNote').textContent = 'Derin gevşeme, berraklık ve iç huzur';
+            document.getElementById('metricNervous').textContent = 'Parasempatik (Sükûnet)';
+            document.getElementById('metricNervousNote').textContent = 'Bedende biyolojik denge ve dinginlik';
+            document.getElementById('metricCortisol').textContent = 'Düşüş & Güven';
+            document.getElementById('metricCortisolNote').textContent = 'Stres hormonu azalır, güven hissi artar';
+          }
+        }
 
-    function closeModal() {
-      modal.classList.remove("is-open");
-      modal.setAttribute("aria-hidden", "true");
-      document.body.classList.remove("modal-open");
-      if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
-        lastFocusedElement.focus();
+        btnBeta.addEventListener('click', function () { switchMode('beta'); });
+        btnAlfa.addEventListener('click', function () { switchMode('alfa'); });
+
+        // 2. Kartlardaki "Detaylı İncele" Panelleri
+        var detailButtons = document.querySelectorAll('.detail-toggle');
+        for (var i = 0; i < detailButtons.length; i++) {
+          detailButtons[i].addEventListener('click', function () {
+            var targetId = this.getAttribute('data-target');
+            var panel = document.getElementById(targetId);
+            if (!panel) return;
+            var isOpen = panel.classList.toggle('open');
+            this.textContent = isOpen ? 'Gizle ↑' : 'Detaylı İncele ↓';
+          });
+        }
+
+        // 3. 60 Saniyelik Sükûnet & Nefes Sayacı
+        var breathSeconds = 60;
+        var breathRunning = false;
+        var breathTimer = null;
+        var elapsed = 0;
+        var startBreathBtn = document.getElementById('startBreathBtn');
+        var resetBreathBtn = document.getElementById('resetBreathBtn');
+        var timerDisplay = document.getElementById('timerDisplay');
+        var breathPhase = document.getElementById('breathPhase');
+        var breathOrb = document.getElementById('breathOrb');
+
+        function updateBreath() {
+          var step = elapsed % 14;
+          breathOrb.classList.remove('inhale', 'hold', 'exhale');
+          if (step < 4) {
+            breathOrb.classList.add('inhale');
+            breathPhase.textContent = 'Nefes Al (4 sn)';
+          } else if (step < 8) {
+            breathOrb.classList.add('hold');
+            breathPhase.textContent = 'Tut & Tefekkür';
+          } else {
+            breathOrb.classList.add('exhale');
+            breathPhase.textContent = 'Yavaşça Ver (6 sn)';
+          }
+        }
+
+        startBreathBtn.addEventListener('click', function () {
+          if (breathRunning) {
+            clearInterval(breathTimer);
+            breathRunning = false;
+            startBreathBtn.textContent = '▶ Devam Et';
+            return;
+          }
+          if (breathSeconds <= 0) {
+            breathSeconds = 60;
+            elapsed = 0;
+            timerDisplay.textContent = '60';
+          }
+          breathRunning = true;
+          startBreathBtn.textContent = '⏸ Duraklat';
+          updateBreath();
+          breathTimer = setInterval(function () {
+            breathSeconds--;
+            elapsed++;
+            timerDisplay.textContent = String(breathSeconds);
+            if (breathSeconds <= 0) {
+              clearInterval(breathTimer);
+              breathRunning = false;
+              startBreathBtn.textContent = '▶ Yeniden Başlat';
+              breathPhase.textContent = 'Tamamlandı ✨';
+              breathOrb.classList.remove('inhale', 'hold', 'exhale');
+            } else {
+              updateBreath();
+            }
+          }, 1000);
+        });
+
+        resetBreathBtn.addEventListener('click', function () {
+          clearInterval(breathTimer);
+          breathRunning = false;
+          breathSeconds = 60;
+          elapsed = 0;
+          timerDisplay.textContent = '60';
+          breathPhase.textContent = 'Hazır';
+          startBreathBtn.textContent = '▶ Başlat';
+          breathOrb.classList.remove('inhale', 'hold', 'exhale');
+        });
+
+        // 4. Tefekkür & Zikir Sayacı
+        var dhikrCount = 0;
+        var phraseIdx = 0;
+        var phrases = [
+          { title: 'Sübhânallâh • Elhamdülillâh • Allâhu Ekber', sub: 'Her dokunuşta zihnindeki bir gürültüyü geride bırak.' },
+          { title: 'Hasbünallâhu ve ni’mel vekîl', sub: 'Allah bize yeter; O ne güzel vekildir.' },
+          { title: 'Elâ bi-zikrillâhi tatmainnül kulûb', sub: 'Bilesiniz ki kalpler ancak Allah’ı anmakla huzur bulur.' }
+        ];
+
+        document.getElementById('dhikrTapBtn').addEventListener('click', function () {
+          dhikrCount++;
+          document.getElementById('dhikrCount').textContent = String(dhikrCount);
+        });
+
+        document.getElementById('switchPhraseBtn').addEventListener('click', function () {
+          phraseIdx = (phraseIdx + 1) % phrases.length;
+          document.getElementById('dhikrText').textContent = phrases[phraseIdx].title;
+          document.getElementById('dhikrSub').textContent = phrases[phraseIdx].sub;
+        });
+
+        document.getElementById('resetDhikrBtn').addEventListener('click', function () {
+          dhikrCount = 0;
+          document.getElementById('dhikrCount').textContent = '0';
+        });
+      } catch (err) {
+        // Hata oluşsa dahi sayfa yapısının sağlam kalmasını sağla
       }
-    }
-
-    document.querySelectorAll("[data-title]").forEach((button) => {
-      button.addEventListener("click", () => {
-        openModal(button.dataset.title, button.dataset.price);
-      });
-    });
-
-    document.getElementById("modalClose").addEventListener("click", closeModal);
-    modal.addEventListener("click", (event) => {
-      if (event.target === modal) closeModal();
-    });
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && modal.classList.contains("is-open")) closeModal();
-    });
-
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();
-      if (!form.reportValidity()) return;
-
-      const brand = document.getElementById("brandName").value.trim();
-      const instagram = document.getElementById("instagram").value.trim();
-      const city = document.getElementById("city").value.trim();
-      const note = document.getElementById("note").value.trim();
-
-      const message = [
-        "Merhaba Antez Medya,",
-        "",
-        `Hizmet: ${selectedTitle} (${selectedPrice})`,
-        `Marka: ${brand}`,
-        `Instagram: ${instagram}`,
-        `Konum: ${city}`,
-        note ? `Not: ${note}` : ""
-      ].filter(Boolean).join("\\n");
-
-      const whatsappUrl = `https://wa.me/${WHATSAPP_NO}?text=${encodeURIComponent(message)}`;
-      const newWindow = window.open(whatsappUrl, "_blank", "noopener,noreferrer");
-      if (!newWindow) window.location.href = whatsappUrl;
-      closeModal();
-      form.reset();
-    });
-
-    menuToggle.addEventListener("click", () => {
-      const isOpen = navLinks.classList.toggle("open");
-      menuToggle.setAttribute("aria-expanded", String(isOpen));
-      menuToggle.setAttribute("aria-label", isOpen ? "Menüyü kapat" : "Menüyü aç");
-      menuToggle.textContent = isOpen ? "×" : "☰";
-    });
-
-    navLinks.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        navLinks.classList.remove("open");
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.setAttribute("aria-label", "Menüyü aç");
-        menuToggle.textContent = "☰";
-      });
-    });
-
-    document.getElementById("year").textContent = new Date().getFullYear();
+    })();
   </script>
 </body>
 </html>
