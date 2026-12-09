@@ -1,139 +1,465 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Derici Nihat Usta | Dijital Kartvizit</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- FontAwesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
-        body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: #0b0b0b;
-            color: #f3f4f6;
-        }
-        .gold-card {
-            background: linear-gradient(145deg, #161616 0%, #0a0a0a 100%);
-            border: 1px solid rgba(212, 175, 55, 0.3);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.8), 0 0 15px rgba(212, 175, 55, 0.05);
-        }
-        .gold-text {
-            color: #d4af37;
-        }
-        .gold-border {
-            border-color: rgba(212, 175, 55, 0.3);
-        }
-        .gold-btn {
-            background: #181818;
-            border: 1px solid rgba(212, 175, 55, 0.4);
-            color: #f3f4f6;
-            transition: all 0.3s ease;
-        }
-        .gold-btn:hover {
-            background: #222222;
-            border-color: #d4af37;
-            color: #d4af37;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#5D0703">
+  <meta name="description" content="Antez Medya; sosyal medya yönetimi, profesyonel Reels çekimi, ürün ve mekan fotoğrafçılığı hizmetleri sunar.">
+  <title>Antez Medya | Sosyal Medya & Prodüksiyon</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --wine:#5D0703; --wine-dark:#390401; --orange:#FC703C;
+      --peach:#FFA175; --cream:#F7F3E9; --white:#fff;
+      --muted:#78615c; --line:rgba(93,7,3,.13);
+      --shadow:0 18px 55px rgba(62,12,7,.10);
+      --serif:"Playfair Display",Georgia,serif;
+      --sans:"DM Sans",Arial,sans-serif;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:86px}
+    body{margin:0;background:var(--cream);color:var(--wine);font-family:var(--sans);line-height:1.6}
+    body.modal-open{overflow:hidden}
+    a{color:inherit;text-decoration:none}
+    button,input,textarea{font:inherit}
+    button{cursor:pointer}
+    .container{width:min(1120px,calc(100% - 40px));margin-inline:auto}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--orange);font-size:.73rem;font-weight:800;letter-spacing:.17em;text-transform:uppercase}
+    .eyebrow:before{content:"";width:24px;height:2px;background:currentColor}
+    .section-head{text-align:center;max-width:680px;margin:0 auto 48px}
+    .section-head h2{font:700 clamp(2rem,4vw,3.2rem)/1.13 var(--serif);margin:12px 0}
+    .section-head p{color:var(--muted);margin:0}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 23px;border:1px solid transparent;border-radius:999px;font-weight:800;font-size:.9rem;transition:.25s ease}
+    .btn-primary{background:var(--wine);color:white;box-shadow:0 10px 24px rgba(93,7,3,.16)}
+    .btn-primary:hover{background:var(--orange);transform:translateY(-2px)}
+    .btn-light{background:white;color:var(--wine);border-color:var(--line)}
+    .btn-light:hover{border-color:var(--orange);transform:translateY(-2px)}
+    .btn-orange{background:var(--orange);color:white}
+    .btn-orange:hover{background:var(--peach);color:var(--wine)}
+    .site-header{height:78px;position:sticky;top:0;z-index:50;background:rgba(247,243,233,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+    .nav-wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:11px;flex-shrink:0}
+    .brand-mark{width:43px;height:43px;border-radius:14px;background:var(--wine);display:grid;place-items:center;position:relative;overflow:hidden}
+    .brand-mark:before,.brand-mark:after{content:"";position:absolute;border:2px solid var(--peach);border-radius:50%;width:22px;height:22px}
+    .brand-mark:after{width:10px;height:10px;background:var(--orange);border:0}
+    .brand-name{font:700 1.35rem/1 var(--serif)}
+    .brand-sub{font-size:.58rem;font-weight:800;letter-spacing:.16em;color:var(--orange);text-transform:uppercase;margin-top:5px}
+    .nav-links{display:flex;align-items:center;gap:27px;font-size:.86rem;font-weight:700}
+    .nav-links a{transition:color .2s}
+    .nav-links a:hover{color:var(--orange)}
+    .nav-actions{display:flex;align-items:center;gap:12px}
+    .nav-actions .btn{padding:11px 18px;font-size:.82rem}
+    .menu-toggle{display:none;background:none;border:0;color:var(--wine);font-size:1.6rem;padding:6px}
+    .hero{padding:62px 0 82px;position:relative;overflow:hidden;background:radial-gradient(circle at 8% 10%,rgba(255,161,117,.25),transparent 28%),linear-gradient(145deg,#fbf7ef,#f5e8dc)}
+    .hero-grid{display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:55px}
+    .hero-copy h1{font:700 clamp(2.8rem,5.3vw,5rem)/1.04 var(--serif);letter-spacing:-.04em;margin:20px 0}
+    .hero-copy h1 em{color:var(--orange);font-weight:600}
+    .hero-copy>p{font-size:1.04rem;max-width:550px;color:#755b55;margin:0 0 28px}
+    .hero-buttons{display:flex;flex-wrap:wrap;gap:12px}
+    .hero-note{display:flex;align-items:center;gap:12px;margin-top:30px;color:var(--muted);font-size:.78rem}
+    .avatar-stack{display:flex;padding-left:7px}
+    .avatar-stack span{width:29px;height:29px;margin-left:-7px;border:2px solid var(--cream);border-radius:50%;background:linear-gradient(135deg,var(--orange),var(--wine))}
+    .hero-visual{position:relative;min-height:490px}
+    .hero-tag{position:absolute;left:0;bottom:0;background:white;border-radius:18px;padding:17px 20px;box-shadow:var(--shadow);display:flex;align-items:center;gap:13px}
+    .hero-tag strong{display:block;font:700 1.25rem var(--serif)}
+    .hero-tag small{color:var(--muted);font-size:.72rem}
+    .hero-tag-icon{width:42px;height:42px;border-radius:13px;background:#fff0e8;display:grid;place-items:center;font-size:1.3rem}
+    .floating-sticker{position:absolute;right:0;top:45px;background:var(--wine);color:white;padding:15px 18px;border-radius:16px;transform:rotate(5deg);box-shadow:var(--shadow);font-size:.75rem;font-weight:800}
+    .floating-sticker b{display:block;color:var(--peach);font:700 1.3rem var(--serif)}
+    .trust-strip{background:white;border-block:1px solid var(--line);padding:19px 0}
+    .trust-inner{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+    .trust-inner span{font-size:.78rem;font-weight:800;color:#876d66;letter-spacing:.04em}
+    .trust-inner strong{font:700 1.12rem var(--serif);color:var(--wine)}
+    .services{padding:94px 0}
+    .service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+    .service-card{background:white;border:1px solid var(--line);border-radius:22px;overflow:hidden;transition:.3s;box-shadow:0 5px 20px rgba(62,12,7,.03)}
+    .service-card:hover{transform:translateY(-7px);box-shadow:var(--shadow)}
+
+    .service-card:hover
+    .service-content{padding:25px}
+    .service-number{font-size:.72rem;color:var(--orange);font-weight:800;letter-spacing:.14em}
+    .service-content h3{font:700 1.45rem/1.2 var(--serif);margin:9px 0}
+    .service-content p{font-size:.88rem;color:var(--muted);margin:0 0 17px}
+    .service-link{font-size:.78rem;font-weight:800;color:var(--orange)}
+    .showcase{padding:82px 0;background:#f0e6dc}
+    .showcase-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
+    .showcase-copy h2{font:700 clamp(2.1rem,4vw,3.3rem)/1.1 var(--serif);margin:15px 0}
+    .showcase-copy p{color:var(--muted)}
+    .check-list{list-style:none;padding:0;margin:25px 0;display:grid;gap:12px}
+    .check-list li{display:flex;align-items:flex-start;gap:11px;font-size:.9rem;font-weight:600}
+    .check-list li:before{content:"✓";flex:0 0 23px;height:23px;border-radius:50%;display:grid;place-items:center;background:#ffe2d3;color:var(--wine);font-weight:900}
+    .showcase-photos{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:center}
+
+    .process{padding:90px 0;background:var(--wine);color:white}
+    .process .section-head p{color:rgba(255,255,255,.7)}
+    .process .eyebrow{color:var(--peach)}
+    .process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+    .process-card{padding:25px 21px;border:1px solid rgba(255,161,117,.24);border-radius:18px;background:rgba(255,255,255,.045)}
+    .process-card .step{font:700 2rem var(--serif);color:var(--orange)}
+    .process-card h3{font:700 1.25rem var(--serif);margin:10px 0 6px}
+    .process-card p{font-size:.82rem;color:rgba(255,255,255,.72);margin:0}
+    .pricing{padding:96px 0}
+    .pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+    .price-card{background:white;border:1px solid var(--line);border-radius:23px;padding:29px;display:flex;flex-direction:column;box-shadow:0 8px 30px rgba(62,12,7,.04);position:relative}
+    .price-card.featured{background:var(--wine);color:white;border:2px solid var(--orange);transform:translateY(-9px);box-shadow:0 20px 50px rgba(93,7,3,.18)}
+    .popular{position:absolute;right:20px;top:-13px;background:var(--orange);color:white;border-radius:99px;padding:6px 12px;font-size:.64rem;font-weight:900;letter-spacing:.05em}
+    .plan-label{font-size:.72rem;color:var(--orange);font-weight:900;letter-spacing:.13em;text-transform:uppercase}
+    .featured .plan-label{color:var(--peach)}
+    .price-card h3{font:700 1.55rem var(--serif);margin:8px 0 15px}
+    .price{font:700 clamp(2rem,3vw,2.65rem) var(--serif);padding-bottom:18px;border-bottom:1px solid var(--line);white-space:nowrap}
+    .featured .price{border-color:rgba(255,255,255,.2);color:var(--peach)}
+    .price small{font:500 .78rem var(--sans);color:var(--muted)}
+    .featured .price small{color:rgba(255,255,255,.7)}
+    .features{list-style:none;padding:0;margin:22px 0 27px;display:grid;gap:12px;flex:1}
+    .features li{font-size:.83rem;color:#715b55}
+    .features li:before{content:"✓";color:var(--orange);font-weight:900;margin-right:9px}
+    .featured .features li{color:rgba(255,255,255,.88)}
+    .price-card .btn{width:100%;border-radius:12px}
+    .featured .btn{background:var(--orange);color:white}
+    .one-off{padding:85px 0;background:#f0e6dc}
+    .oneoff-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .oneoff-card{background:white;padding:25px;border:1px solid var(--line);border-radius:20px;display:flex;flex-direction:column;justify-content:space-between;min-height:245px}
+    .oneoff-card h3{font:700 1.35rem var(--serif);margin:0 0 10px}
+    .oneoff-card p{font-size:.84rem;color:var(--muted);margin:0 0 22px}
+    .oneoff-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:15px;border-top:1px solid var(--line)}
+    .oneoff-bottom strong{font:700 1.55rem var(--serif);white-space:nowrap}
+    .oneoff-bottom .btn{padding:10px 13px;font-size:.75rem;border-radius:10px}
+    .cta{padding:80px 0;background:var(--wine-dark);color:white;text-align:center;position:relative;overflow:hidden}
+    .cta:before,.cta:after{content:"";position:absolute;width:330px;height:330px;border:1px solid rgba(255,161,117,.15);border-radius:50%;top:-190px;left:-90px}
+    .cta:after{top:auto;left:auto;right:-100px;bottom:-240px;width:430px;height:430px}
+    .cta h2{font:700 clamp(2.1rem,4vw,3.5rem)/1.1 var(--serif);margin:0 0 15px}
+    .cta p{color:rgba(255,255,255,.72);max-width:580px;margin:0 auto 27px}
+    footer{background:#260301;color:rgba(255,255,255,.72);padding:25px 0;font-size:.75rem}
+    .footer-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .footer-inner strong{font:700 1.1rem var(--serif);color:white}
+    .whatsapp-float{position:fixed;right:22px;bottom:22px;z-index:35;width:56px;height:56px;border-radius:50%;background:#20b968;color:white;display:grid;place-items:center;font-size:1.55rem;box-shadow:0 10px 30px rgba(0,0,0,.2);transition:.2s}
+    .whatsapp-float:hover{transform:translateY(-4px) scale(1.04)}
+    .modal{position:fixed;inset:0;z-index:100;background:rgba(35,4,2,.72);backdrop-filter:blur(7px);display:none;align-items:center;justify-content:center;padding:18px}
+    .modal.is-open{display:flex}
+    .modal-panel{width:min(100%,490px);max-height:92vh;overflow:auto;background:var(--cream);color:var(--wine);padding:30px;border-radius:25px;box-shadow:0 25px 90px rgba(0,0,0,.3);position:relative;animation:pop .2s ease}
+    @keyframes pop{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+    .modal-close{position:absolute;right:17px;top:14px;border:0;background:transparent;color:var(--wine);font-size:1.5rem}
+    .modal-panel h2{font:700 1.8rem var(--serif);margin:6px 0 2px}
+    .modal-price{color:var(--orange);font-size:.88rem;font-weight:800;margin-bottom:20px}
+    .form-fields{display:grid;gap:12px}
+    .form-fields input,.form-fields textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:13px 14px;background:white;color:var(--wine);outline:none}
+    .form-fields input:focus,.form-fields textarea:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(252,112,60,.12)}
+    .form-fields textarea{resize:vertical;min-height:90px}
+    .form-fields .btn{width:100%;border-radius:12px}
+    .form-hint{font-size:.72rem;color:var(--muted);margin:0}
+    @media(max-width:900px){
+      .nav-links{gap:15px}.hero-grid{gap:25px}.hero-visual{min-height:420px}
+      .process-grid{grid-template-columns:repeat(2,1fr)}
+      .pricing-grid{gap:13px}.price-card{padding:23px 19px}
+      .price{font-size:2rem}
+    }
+    @media(max-width:720px){
+      .container{width:min(100% - 30px,560px)}
+      .site-header{height:70px}.menu-toggle{display:block}
+      .nav-actions>.btn{display:none}
+      .nav-links{display:none;position:absolute;top:69px;left:0;right:0;background:var(--cream);padding:18px 22px 24px;border-bottom:1px solid var(--line);box-shadow:0 15px 25px rgba(0,0,0,.08);flex-direction:column;align-items:stretch;gap:0}
+      .nav-links.open{display:flex}
+      .nav-links a{padding:12px 4px;border-bottom:1px solid var(--line)}
+      .hero{padding:48px 0 55px}
+      .hero-grid{grid-template-columns:1fr;gap:35px}
+      .hero-copy{text-align:center}.hero-copy .eyebrow{justify-content:center}
+      .hero-copy>p{margin-inline:auto}.hero-buttons{justify-content:center}
+      .hero-note{justify-content:center}
+      .hero-visual{min-height:380px;max-width:480px;width:100%;margin:auto}
+      .floating-sticker{right:0;top:30px}
+      .trust-inner{justify-content:center;text-align:center;gap:10px 24px}
+      .services,.pricing{padding:70px 0}
+      .service-grid,.pricing-grid,.oneoff-grid{grid-template-columns:1fr}
+      .showcase{padding:65px 0}.showcase-grid{grid-template-columns:1fr;gap:28px}
+      .showcase-photos{max-width:500px;margin:auto}
+      .process{padding:70px 0}
+      .price-card.featured{transform:none;margin-top:8px}
+      .one-off{padding:65px 0}
+      .oneoff-card{min-height:220px}
+      .section-head{margin-bottom:32px}
+      .footer-inner{justify-content:center;text-align:center}
+    }
+    @media(max-width:420px){
+      .hero-copy h1{font-size:2.55rem}
+      .hero-visual{min-height:330px}
+      .hero-tag{padding:12px 14px}
+      .hero-tag strong{font-size:1.05rem}
+      .hero-tag small{font-size:.65rem}
+      .process-grid{grid-template-columns:1fr}
+      .modal-panel{padding:25px 20px}
+    }
+
+    /* Görselsiz, tamamen CSS ile oluşturulan alanlar */
+    .hero-visual-text{min-height:490px;display:grid;place-items:center;overflow:hidden;border-radius:190px 190px 28px 28px;background:linear-gradient(145deg,#6b1009 0%,#3a0502 58%,#fc703c 140%);box-shadow:var(--shadow);position:relative}
+    .hero-visual-text:before{content:"";position:absolute;width:390px;height:390px;border:1px solid rgba(255,225,205,.25);border-radius:50%}
+    .hero-visual-text:after{content:"";position:absolute;width:270px;height:270px;border:1px solid rgba(255,225,205,.22);border-radius:50%}
+    .hero-orbit{position:absolute;border:1px solid rgba(255,225,205,.18);border-radius:50%;width:520px;height:520px}
+    .orbit-two{width:620px;height:620px}
+    .hero-visual-content{position:relative;z-index:2;color:white;text-align:center;padding:25px}
+    .hero-visual-content span,.showcase-tile span{display:block;font-size:.65rem;font-weight:800;letter-spacing:.2em;color:var(--peach)}
+    .hero-visual-content strong{display:block;font:700 clamp(3.3rem,6vw,5.5rem)/.98 var(--serif);margin:25px 0}
+    .hero-visual-content strong em{color:var(--peach)}
+    .hero-visual-content small{font-size:.66rem;letter-spacing:.16em;color:rgba(255,255,255,.78)}
+    .showcase-type{min-height:380px;display:grid;grid-template-columns:1.1fr .9fr;grid-template-rows:1fr 1fr;gap:13px}
+    .showcase-tile{border-radius:20px;padding:25px;background:linear-gradient(145deg,#5d0703,#2c0301);color:white;display:flex;flex-direction:column;justify-content:space-between;box-shadow:var(--shadow)}
+    .showcase-tile strong{font:700 2rem/1.05 var(--serif)}
+    .showcase-tile small{font-size:.75rem;color:rgba(255,255,255,.7)}
+    .tile-large{grid-row:span 2;min-height:340px;background:linear-gradient(145deg,#8d210f,#3b0502)}
+    .tile-large strong{font-size:3rem}
+    .tile-accent{background:linear-gradient(145deg,#fc703c,#a52a13)}
+    @media(max-width:720px){
+      .hero-visual-text{min-height:360px;max-width:480px;width:100%;margin:auto;border-radius:150px 150px 24px 24px}
+      .showcase-type{min-height:310px}
+      .tile-large{min-height:290px}
+    }
+    @media(max-width:420px){.hero-visual-text{min-height:320px}.showcase-tile{padding:18px}.tile-large strong{font-size:2.4rem}}
+
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+  </style>
 </head>
-<body class="min-h-screen flex items-center justify-center p-4">
-
-    <div class="w-full max-w-md gold-card rounded-3xl p-6 text-center relative overflow-hidden">
-        
-        <!-- Üst Işıltı Çizgisi -->
-        <div class="absolute top-0 left-1/2 transform -translate-x-1/2 w-40 h-[2px] bg-gradient-to-r from-transparent via-[#d4af37] to-transparent"></div>
-
-        <!-- Logo / İkon Alanı -->
-        <div class="relative w-24 h-24 mx-auto mt-2 mb-3">
-            <div class="w-full h-full rounded-full p-1 bg-gradient-to-tr from-[#d4af37] to-[#594817] shadow-lg flex items-center justify-center bg-black">
-                <div class="w-full h-full rounded-full bg-[#111] flex items-center justify-center gold-text">
-                    <i class="fa-solid fa-vest text-3xl"></i>
-                </div>
-            </div>
-        </div>
-
-        <!-- İşletme ve İsim -->
-        <h1 class="text-2xl font-bold text-white tracking-wide">Derici Nihat Usta</h1>
-        <p class="text-xs gold-text uppercase tracking-widest mt-1 font-semibold">Birinci Kalite Kuzu Derisi & Özel Üretim</p>
-
-        <!-- Eylem Butonları -->
-        <div class="mt-6 space-y-3">
-            
-            <!-- Rehbere Kaydet Butonu (VCF İndirme) -->
-            <button onclick="downloadVCard()" class="gold-btn flex items-center justify-center gap-3 w-full py-3.5 px-4 rounded-2xl shadow-md font-medium text-sm">
-                <i class="fa-solid fa-user-plus gold-text text-lg"></i>
-                <span>Rehbere Kaydet</span>
-            </button>
-
-            <!-- İkili Butonlar (WhatsApp & Ara) -->
-            <div class="grid grid-cols-2 gap-3">
-                <a href="https://wa.me/905404343452" target="_blank" class="gold-btn flex items-center justify-center gap-2 py-3 px-3 rounded-2xl text-sm font-medium">
-                    <i class="fa-brands fa-whatsapp text-emerald-500 text-lg"></i>
-                    <span>WhatsApp</span>
-                </a>
-                <a href="tel:05404343452" class="gold-btn flex items-center justify-center gap-2 py-3 px-3 rounded-2xl text-sm font-medium">
-                    <i class="fa-solid fa-phone gold-text text-base"></i>
-                    <span>Ara</span>
-                </a>
-            </div>
-
-            <!-- Instagram Butonu -->
-            <a href="https://www.instagram.com/dericinihatustaa?exln=c2swcGRkZ21qZ2lu" target="_blank" class="gold-btn flex items-center justify-center gap-2 py-3 px-4 rounded-2xl text-sm font-medium">
-                <i class="fa-brands fa-instagram gold-text text-lg"></i>
-                <span>@dericinihatustaa</span>
-            </a>
-
-        </div>
-
-        <!-- Adres Kartı -->
-        <div class="mt-5 p-4 rounded-2xl bg-[#141414] gold-border border text-left">
-            <div class="flex items-start gap-3">
-                <i class="fa-solid fa-location-dot gold-text text-base mt-0.5"></i>
-                <div class="w-full">
-                    <div class="text-[10px] text-gray-400 font-semibold uppercase tracking-wider">Mağaza Adresi</div>
-                    <p class="text-xs text-gray-200 mt-1 leading-relaxed">
-                        Eyüp Sultan mahallesi kızılay caddesi no:33/C Samandıra Sancaktepe İstanbul
-                    </p>
-                    <a href="https://maps.google.com/?q=Eyup+Sultan+mahallesi+kizilay+caddesi+no33+c+Samandira+Sancaktepe+Istanbul" target="_blank" class="inline-block mt-2 text-[11px] gold-text hover:underline font-semibold">
-                        <i class="fa-solid fa-map-location-dot mr-1"></i> Haritada Görüntüle & Yol Tarifi Al
-                    </a>
-                </div>
-            </div>
-        </div>
-
-        <!-- Alt Bilgi -->
-        <div class="mt-6 pt-3 border-t border-white/5 text-[10px] text-gray-500 flex justify-between items-center">
-            <span>© 2026 Derici Nihat Usta</span>
-            <span class="gold-text font-medium">Temassız Kartvizit</span>
-        </div>
-
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#" aria-label="Antez Medya ana sayfa">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span><span class="brand-name">Antez Medya</span><span class="brand-sub">Yönetim & Prodüksiyon</span></span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Ana menü">
+        <a href="#hizmetler">Hizmetler</a><a href="#surec">Süreç</a><a href="#paketler">Paketler</a><a href="#cekim">Tek Seferlik Çekim</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="btn btn-primary" type="button" data-title="Genel Bilgi & Teklif Talebi" data-price="Özel Teklif">Teklif Al <span aria-hidden="true">↗</span></button>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="navLinks">☰</button>
+      </div>
     </div>
+  </header>
 
-    <!-- Rehber VCard Scripti -->
-    <script>
-        function downloadVCard() {
-            const vcard = 
-`BEGIN:VCARD
-VERSION:3.0
-FN:Derici Nihat Usta
-TEL:+905404343452
-ADR:;;Eyüp Sultan mah. Kızılay cad. No:33/C Samandıra Sancaktepe;İstanbul;;;Türkiye
-URL:https://www.instagram.com/dericinihatustaa?exln=c2swcGRkZ21qZ2lu
-END:VCARD`;
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Sosyal medya & saha prodüksiyonu</span>
+          <h1>Markanızın hikâyesini <em>güçlü içeriklerle</em> anlatın.</h1>
+          <p>Stratejik sosyal medya yönetimi, profesyonel Reels çekimleri ve etkileyici ürün fotoğraflarıyla markanızı dijitalde bir adım öne taşıyoruz.</p>
+          <div class="hero-buttons">
+            <a class="btn btn-primary" href="#paketler">Paketleri İncele <span aria-hidden="true">→</span></a>
+            <button class="btn btn-light" type="button" data-title="Ücretsiz Marka & Hesap Analizi" data-price="Ücretsiz Analiz">Ücretsiz Analiz Al</button>
+          </div>
+          <div class="hero-note"><span class="avatar-stack" aria-hidden="true"><span></span><span></span><span></span></span><span>Fikirden çekime, içerikten yönetime tek noktadan.</span></div>
+        </div>
+        <div class="hero-visual hero-visual-text" aria-label="Antez Medya yaratıcı içerik yaklaşımı">
+          <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+          <div class="hero-visual-content">
+            <span>ANTEZ MEDYA / CREATIVE STUDIO</span>
+            <strong>Fikirden<br><em>etkiye.</em></strong>
+            <small>STRATEJİ · İÇERİK · PRODÜKSİYON</small>
+          </div>
+          <div class="floating-sticker"><b>01 — 04</b>Fikirden yayına</div>
+          <div class="hero-tag"><span class="hero-tag-icon">✦</span><span><strong>İçeriğin gücü</strong><small>Markanız için yaratıcı çözümler</small></span></div>
+        </div>
+      </div>
+    </section>
 
-            const blob = new Blob([vcard], { type: 'text/vcard;charset=utf-8' });
-            const url = window.URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = 'Derici_Nihat_Usta.vcf';
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            window.URL.revokeObjectURL(url);
-        }
-    </script>
+    <section class="trust-strip" aria-label="Hizmet alanları">
+      <div class="container trust-inner"><span>YARATICI STRATEJİ</span><strong>✦</strong><span>PROFESYONEL ÇEKİM</span><strong>✦</strong><span>DİJİTAL BÜYÜME</span><strong>✦</strong><span>MARKA HİKÂYESİ</span></div>
+    </section>
+
+    <section class="services" id="hizmetler">
+      <div class="container">
+        <div class="section-head"><span class="eyebrow">Neler yapıyoruz?</span><h2>Markanız için doğru<br>içerik, doğru strateji.</h2><p>İhtiyacınıza göre planlanan, görsel kalitesi ve iletişim diliyle fark yaratan hizmetler.</p></div>
+        <div class="service-grid">
+          <article class="service-card">
+            <div class="service-content"><span class="service-number">01 / STRATEJİ</span><h3>Sosyal Medya Yöneticiliği</h3><p>Aylık içerik takvimi, metin yazarlığı, düzenli paylaşım planlaması ve topluluk yönetimiyle hesabınızı aktif ve kurumsal tutuyoruz.</p><a class="service-link" href="#paketler">PAKETLERİ GÖR ↗</a></div>
+          </article>
+          <article class="service-card">
+            <div class="service-content"><span class="service-number">02 / PRODÜKSİYON</span><h3>Profesyonel Video & Reels</h3><p>İşletmenizde kamera, gimbal ve profesyonel ışık desteğiyle dikkat çekici mekan, ürün ve ekip tanıtım videoları çekiyoruz.</p><a class="service-link" href="#cekim">ÇEKİM PAKETLERİ ↗</a></div>
+          </article>
+          <article class="service-card">
+            <div class="service-content"><span class="service-number">03 / FOTOĞRAF</span><h3>Ürün & Katalog Fotoğrafçılığı</h3><p>Restoran menüleri, butik koleksiyonları ve kurumsal vitrinler için yüksek çözünürlüklü çekim ve renk düzenleme hizmeti.</p><a class="service-link" href="#cekim">DETAYLARI GÖR ↗</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="showcase">
+      <div class="container showcase-grid">
+        <div class="showcase-copy"><span class="eyebrow">Görünür olun, akılda kalın</span><h2>İyi içerik yalnızca görünmez, <em>iz bırakır.</em></h2><p>Her markanın anlatılmaya değer bir hikâyesi var. Biz bu hikâyeyi hedef kitlenize uygun bir görsel dile dönüştürüyoruz.</p>
+          <ul class="check-list"><li>Markanıza özel içerik ve çekim planı</li><li>Platformlara uygun dikey video kurguları</li><li>Renk, ışık ve görsel dil bütünlüğü</li><li>Paylaşım sonrası performans takibi</li></ul>
+          <a href="#paketler" class="btn btn-primary">Size Uygun Paketi Bulun →</a>
+        </div>
+        <div class="showcase-photos showcase-type" aria-label="İçerik üretim alanları">
+          <div class="showcase-tile tile-large"><span>01 / CONTENT</span><strong>İçerik<br>Üretimi</strong><small>Fikirleri görünür kılıyoruz.</small></div>
+          <div class="showcase-tile tile-small"><span>02 / BRAND</span><strong>Marka<br>Dili</strong></div>
+          <div class="showcase-tile tile-small tile-accent"><span>03 / DIGITAL</span><strong>Dijital<br>İletişim</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="process" id="surec">
+      <div class="container">
+        <div class="section-head"><span class="eyebrow">Çalışma sistemimiz</span><h2>4 adımda profesyonel akış</h2><p>Planlı, şeffaf ve markanızın hedeflerine odaklanan bir çalışma süreci.</p></div>
+        <div class="process-grid">
+          <article class="process-card"><div class="step">01.</div><h3>Analiz</h3><p>Markanızı, rakiplerinizi ve hedef kitlenizi analiz ederek içerik dilini belirliyoruz.</p></article>
+          <article class="process-card"><div class="step">02.</div><h3>Çekim</h3><p>Belirlenen senaryolara göre işletmenizde çekimleri gerçekleştiriyoruz.</p></article>
+          <article class="process-card"><div class="step">03.</div><h3>Kurgu</h3><p>Kurgu, renk düzenleme, altyazı ve kapak tasarımlarıyla içerikleri hazırlıyoruz.</p></article>
+          <article class="process-card"><div class="step">04.</div><h3>Yönetim</h3><p>Onayınızla paylaşımları yayınlıyor, performans raporlarını sunuyoruz.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="pricing" id="paketler">
+      <div class="container">
+        <div class="section-head"><span class="eyebrow">Aylık ajans paketleri</span><h2>Markanız için doğru<br>çalışma modeli.</h2><p>İhtiyacınıza uygun paketi seçin, birlikte büyümeye başlayalım.</p></div>
+        <div class="pricing-grid">
+          <article class="price-card">
+            <span class="plan-label">Başlangıç</span><h3>Temel Yönetim</h3><div class="price">₺10.570 <small>/ ay</small></div>
+            <ul class="features"><li>Aylık 1 gün işletmede çekim</li><li>4 adet kurgu Reels videosu</li><li>8 adet tasarım post & hikâye</li><li>Profil & biyografi optimizasyonu</li><li>Aylık performans özeti</li></ul>
+            <button class="btn btn-primary" type="button" data-title="Temel Yönetim Paketi" data-price="₺10.570 / ay">Paketi Seç</button>
+          </article>
+          <article class="price-card featured">
+            <span class="popular">EN ÇOK TERCİH EDİLEN</span><span class="plan-label">Profesyonel</span><h3>Büyüme & Prodüksiyon</h3><div class="price">₺17.750 <small>/ ay</small></div>
+            <ul class="features"><li>Aylık 2 gün profesyonel saha çekimi</li><li>8 adet trend & senaryolu Reels</li><li>12 adet post + günlük hikâye planı</li><li>Meta reklam kampanya yönetimi</li><li>Yorum & DM moderasyon desteği</li></ul>
+            <button class="btn" type="button" data-title="Büyüme & Prodüksiyon Paketi" data-price="₺17.750 / ay">Hemen Başla</button>
+          </article>
+          <article class="price-card">
+            <span class="plan-label">Kurumsal VIP</span><h3>Tam Kapsam Ajans</h3><div class="price">₺22.500 <small>/ ay</small></div>
+            <ul class="features"><li>Aylık 4 gün tam prodüksiyon çekim</li><li>16 adet özel kurgu Reels & tanıtım</li><li>20 adet post + aktif hikâye kurgusu</li><li>Profesyonel ürün & mekan fotoğrafları</li><li>İleri düzey Meta reklam & raporlama</li></ul>
+            <button class="btn btn-primary" type="button" data-title="Tam Kapsam Ajans Paketi" data-price="₺22.500 / ay">Paketi Seç</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="one-off" id="cekim">
+      <div class="container">
+        <div class="section-head"><span class="eyebrow">Proje bazlı prodüksiyon</span><h2>Tek seferlik çekim paketleri</h2><p>Aylık yönetim yerine belirli bir çekim projesine mi ihtiyacınız var?</p></div>
+        <div class="oneoff-grid">
+          <article class="oneoff-card"><div><h3>Reels Çekim Paketi</h3><p>Yarım gün (3 saat) saha çekimi, dikey formatta 5 adet kurgulanmış, müzik ve altyazı eklenmiş Reels videosu teslimi.</p></div><div class="oneoff-bottom"><strong>₺8.750</strong><button class="btn btn-primary" type="button" data-title="Tek Seferlik Reels Çekim Paketi" data-price="₺8.750">Randevu Al</button></div></article>
+          <article class="oneoff-card"><div><h3>Ürün & Menü Fotoğraf Çekimi</h3><p>İşletmenizde veya stüdyoda özel ışık kurulumuyla 30 kare yüksek çözünürlüklü, renk düzenlemeli ürün/menü fotoğrafı.</p></div><div class="oneoff-bottom"><strong>₺12.750</strong><button class="btn btn-primary" type="button" data-title="Ürün & Menü Fotoğraf Çekimi" data-price="₺12.750">Randevu Al</button></div></article>
+          <article class="oneoff-card"><div><h3>Tam Gün Marka Prodüksiyonu</h3><p>6 saat saha çekimi, 1 yatay marka tanıtım filmi, 6 Reels videosu ve 25 mekan/ekip fotoğrafı teslimi.</p></div><div class="oneoff-bottom"><strong>₺10.750</strong><button class="btn btn-primary" type="button" data-title="Tam Gün Marka Prodüksiyonu" data-price="₺10.750">Randevu Al</button></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container"><span class="eyebrow">Birlikte üretelim</span><h2>Markanız için çekim planlayalım.</h2><p>Sosyal medya yönetimi veya profesyonel fotoğraf/video çekimi için bize ulaşın. İhtiyacınızı dinleyelim, size uygun bir yol haritası oluşturalım.</p><button class="btn btn-orange" type="button" data-title="WhatsApp Hızlı İletişim" data-price="Bilgi Talebi">WhatsApp'tan İletişime Geç ↗</button></div>
+    </section>
+  </main>
+
+  <footer><div class="container footer-inner"><strong>Antez Medya</strong><span>© <span id="year">2026</span> Antez Medya · Sosyal Medya Yöneticiliği & Prodüksiyon</span><span>Yaratıcı fikirler, güçlü hikâyeler.</span></div></footer>
+
+  <a class="whatsapp-float" href="https://wa.me/905457169891" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp üzerinden iletişime geç">✆</a>
+
+  <div class="modal" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-panel">
+      <button class="modal-close" id="modalClose" type="button" aria-label="Pencereyi kapat">×</button>
+      <span class="eyebrow">Antez Medya başvuru</span>
+      <h2 id="modalTitle">Paket başvurusu</h2><div class="modal-price" id="modalPrice"></div>
+      <form id="contactForm">
+        <div class="form-fields">
+          <input id="brandName" name="brand" type="text" placeholder="Marka / İşletme Adınız" autocomplete="organization" required>
+          <input id="instagram" name="instagram" type="text" placeholder="Instagram Kullanıcı Adınız (@...)" required>
+          <input id="city" name="city" type="text" placeholder="Bulunduğunuz Şehir / İlçe" autocomplete="address-level2" required>
+          <textarea id="note" name="note" placeholder="Çekim veya yönetim beklentiniz (isteğe bağlı)"></textarea>
+          <p class="form-hint">Gönder butonuna bastığınızda bilgileriniz WhatsApp mesajı olarak açılır.</p>
+          <button class="btn btn-primary" type="submit">WhatsApp ile Gönder ↗</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    "use strict";
+    // WhatsApp numarası ülke koduyla, başında + veya 0 olmadan yazılmalıdır.
+    const WHATSAPP_NO = "905457169891";
+    const modal = document.getElementById("contactModal");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalPrice = document.getElementById("modalPrice");
+    const form = document.getElementById("contactForm");
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+    let selectedTitle = "";
+    let selectedPrice = "";
+    let lastFocusedElement = null;
+
+    function openModal(title, price) {
+      selectedTitle = title || "Genel Bilgi Talebi";
+      selectedPrice = price || "Bilgi Talebi";
+      modalTitle.textContent = selectedTitle;
+      modalPrice.textContent = selectedPrice;
+      lastFocusedElement = document.activeElement;
+      modal.classList.add("is-open");
+      modal.setAttribute("aria-hidden", "false");
+      document.body.classList.add("modal-open");
+      document.getElementById("brandName").focus();
+    }
+
+    function closeModal() {
+      modal.classList.remove("is-open");
+      modal.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("modal-open");
+      if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
+        lastFocusedElement.focus();
+      }
+    }
+
+    document.querySelectorAll("[data-title]").forEach((button) => {
+      button.addEventListener("click", () => {
+        openModal(button.dataset.title, button.dataset.price);
+      });
+    });
+
+    document.getElementById("modalClose").addEventListener("click", closeModal);
+    modal.addEventListener("click", (event) => {
+      if (event.target === modal) closeModal();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && modal.classList.contains("is-open")) closeModal();
+    });
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+
+      const brand = document.getElementById("brandName").value.trim();
+      const instagram = document.getElementById("instagram").value.trim();
+      const city = document.getElementById("city").value.trim();
+      const note = document.getElementById("note").value.trim();
+
+      const message = [
+        "Merhaba Antez Medya,",
+        "",
+        `Hizmet: ${selectedTitle} (${selectedPrice})`,
+        `Marka: ${brand}`,
+        `Instagram: ${instagram}`,
+        `Konum: ${city}`,
+        note ? `Not: ${note}` : ""
+      ].filter(Boolean).join("\\n");
+
+      const whatsappUrl = `https://wa.me/${WHATSAPP_NO}?text=${encodeURIComponent(message)}`;
+      const newWindow = window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+      if (!newWindow) window.location.href = whatsappUrl;
+      closeModal();
+      form.reset();
+    });
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "Menüyü kapat" : "Menüyü aç");
+      menuToggle.textContent = isOpen ? "×" : "☰";
+    });
+
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Menüyü aç");
+        menuToggle.textContent = "☰";
+      });
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
